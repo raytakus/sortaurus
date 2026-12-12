@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Direktziel im Teilen-Menü: weißer Ordner auf Sortaurus-Violett -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/kurzwahl_grund" />
+    <foreground android:drawable="@drawable/kurzwahl_ordner_vorne" />
+</adaptive-icon>

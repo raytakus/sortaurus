@@ -1,0 +1,47 @@
+name: APK bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  bauen:
+    if: github.repository == 'raytakus/cloud-app'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Schlüssel bereitlegen
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/cloud.p12"
+        env:
+          KEYSTORE_B64: ${{ secrets.CLOUD_KEYSTORE_B64 }}
+      - name: Bauen
+        # APK (eigener App-Store, Tests) und App-Bundle (Google Play)
+        run: gradle :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace
+        env:
+          CLOUD_KEYSTORE: ${{ runner.temp }}/cloud.p12
+          CLOUD_KEYSTORE_PASSWORD: ${{ secrets.CLOUD_KEYSTORE_PASSWORD }}
+          VERSION_CODE: ${{ github.run_number }}
+          TMDB_SCHLUESSEL: ${{ secrets.TMDB_SCHLUESSEL }}
+          DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
+          MICROSOFT_CLIENT_ID: ${{ vars.MICROSOFT_CLIENT_ID }}
+          GOOGLE_DRIVE: ${{ vars.GOOGLE_DRIVE }}
+      # Ablage als (privates) Vorab-Release „bau“ statt Artefakt: Release-Dateien zählen nicht zum Artefakt-Speicher,
+      # der im Dezember 2026 voll lief und Uploads tagelang blockierte. Es gibt immer nur den letzten Bau.
+      - name: Als Bau-Release ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete bau --yes --cleanup-tag 2>/dev/null || true
+          gh release create bau app/build/outputs/apk/release/*.apk app/build/outputs/bundle/release/*.aab \
+            --prerelease --target "$GITHUB_SHA" --title "Letzter Bau (${GITHUB_SHA::7}, Lauf ${{ github.run_number }})" \
+            --notes "Automatisch abgelegt – letzter Bau (APK und AAB)."

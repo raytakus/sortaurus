@@ -1,0 +1,17 @@
+/* Cloud-App: eigene Leiste in der App, darum die PDF.js-Leiste ausblenden */
+#toolbarContainer { display: none !important; }
+#viewerContainer { inset-block-start: 0 !important; top: 0 !important; }
+:root { --toolbar-height: 0px; }
+/* Dunkel: die Seiten färbt pdf.mjs selbst um (Bilder und Farben bleiben), gespeichert wird das Original.
+   Eingetragenes (Formularfelder, Text, Zeichnungen) ist schwarz – im Dunkeln hell zeigen. */
+.appDunkel #viewerContainer, .appDunkel body { background-color: #1b1b1f; }
+.appDunkel .pdfViewer .page { border-color: transparent; background-color: #1b1b1f; }
+.appDunkel .annotationLayer :is(input, textarea, select),
+.appDunkel .annotationEditorLayer :is(.freeTextEditor, .inkEditor, .signatureEditor) { filter: invert(1) hue-rotate(180deg); }
+
+/* Seitenanzeige unten in der Mitte */
+#cloudSeite { display: none; position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 100000;
+  padding: 4px 14px; border-radius: 999px; background: rgba(25,25,32,.9); color: #f1f1f6; box-shadow: 0 4px 16px rgba(0,0,0,.35);
+  font: 600 13px system-ui, "Roboto", sans-serif; pointer-events: none; }
+/* PDF.js verlangt 350 px Mindestbreite – auf schmalen Handys wäre die Seite rechts abgeschnitten */
+#mainContainer { min-width: 0 !important; }

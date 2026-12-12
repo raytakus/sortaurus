@@ -1,0 +1,16 @@
+{
+  "name": "cloud-editor",
+  "private": true,
+  "description": "HTML-Editor der Cloud-App (CodeMirror 6). Bauen: npm ci && npm run bauen",
+  "scripts": {
+    "bauen": "esbuild quelle.js --bundle --minify --format=iife --target=chrome90 --legal-comments=eof --outfile=../app/src/main/assets/editor/editor.js && esbuild dunkel.js --minify --target=chrome90 --outfile=../app/src/main/assets/dunkel.js"
+  },
+  "devDependencies": {
+    "codemirror": "6.0.1",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/theme-one-dark": "6.1.3",
+    "js-beautify": "2.0.3",
+    "esbuild": "0.28.2"
+  }
+}

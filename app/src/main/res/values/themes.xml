@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hell: Hintergrund wie Farbe.grund (hell), damit beim Start nichts aufblitzt -->
+    <color name="hintergrund">#FFF4F4F8</color>
+    <color name="kurzwahl_grund">#FF5B4CF5</color>
+    <style name="Theme.Cloud" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/hintergrund</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <!-- Video-Player: immer schwarz, ohne Aufblitzen -->
+    <style name="Theme.Cloud.Video" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

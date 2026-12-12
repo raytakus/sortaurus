@@ -1,0 +1,67 @@
+name: FFmpeg-Decoder bauen
+
+# Baut die Media3-Erweiterung „decoder_ffmpeg“ mit einem eigenen FFmpeg (Tondecoder + MPEG-4-Videodecoder für XviD/DivX,
+# ohne --enable-gpl → LGPL 2.1). Der Videoteil (werkzeuge/ffmpeg-video/ffmpeg_video_jni.cc) wird mit in libffmpegJNI.so übersetzt.
+# Ergebnis: AAR als Artefakt „ffmpeg-decoder“ – wird nach app/libs/ übernommen. Nur nötig, wenn sich Media3- oder FFmpeg-Version ändert.
+on:
+  workflow_dispatch:
+    inputs:
+      media3:
+        description: 'Media3-Version (Git-Tag)'
+        default: '1.11.1'
+      ffmpeg:
+        description: 'FFmpeg-Zweig'
+        default: 'release/6.0'
+
+jobs:
+  bauen:
+    if: github.repository == 'raytakus/cloud-app'
+    runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: 26.1.10909125
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sortaurus
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Quellen holen
+        run: |
+          git clone --depth 1 --branch "${{ inputs.media3 }}" https://github.com/androidx/media.git media
+          git clone --depth 1 --branch "${{ inputs.ffmpeg }}" https://github.com/FFmpeg/FFmpeg.git media/libraries/decoder_ffmpeg/src/main/jni/ffmpeg
+      - name: NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" > /dev/null
+          echo "NDK_PATH=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Sortaurus-Videodecoder einhängen
+        run: |
+          JNI="$(pwd)/media/libraries/decoder_ffmpeg/src/main/jni"
+          cp sortaurus/werkzeuge/ffmpeg-video/ffmpeg_video_jni.cc "$JNI/"
+          sed -i 's/            ffmpeg_jni.cc)/            ffmpeg_jni.cc ffmpeg_video_jni.cc)/' "$JNI/CMakeLists.txt"
+          grep -q ffmpeg_video_jni.cc "$JNI/CMakeLists.txt" || { echo "CMakeLists nicht angepasst"; exit 1; }
+      - name: FFmpeg bauen (Ton + MPEG-4-Video)
+        run: |
+          MODUL="$(pwd)/media/libraries/decoder_ffmpeg/src/main"
+          cd "$MODUL/jni"
+          ./build_ffmpeg.sh "$MODUL" "$NDK_PATH" linux-x86_64 26 \
+            vorbis opus flac alac pcm_mulaw pcm_alaw mp3 amrnb amrwb aac ac3 eac3 dca mlp truehd \
+            mpeg4 msmpeg4v2 msmpeg4v3
+          echo "Lizenz laut FFmpeg-Konfiguration:"
+          grep FFMPEG_LICENSE ffmpeg/config.h
+          grep -q '"LGPL version 2.1 or later"' ffmpeg/config.h || { echo "FFmpeg ist nicht LGPL – Abbruch"; exit 1; }
+      - name: AAR bauen
+        run: |
+          cd media
+          ./gradlew :lib-decoder-ffmpeg:assembleRelease --no-daemon -q
+          mkdir -p ../ergebnis
+          find . -name "*.aar" -path "*decoder_ffmpeg*" -exec cp {} ../ergebnis/ \;
+          cp libraries/decoder_ffmpeg/src/main/jni/ffmpeg/COPYING.LGPLv2.1 ../ergebnis/FFMPEG-LIZENZ.txt
+          echo "FFmpeg ${{ inputs.ffmpeg }} @ $(git -C libraries/decoder_ffmpeg/src/main/jni/ffmpeg rev-parse --short HEAD), Media3 ${{ inputs.media3 }}, NDK $NDK_VERSION" > ../ergebnis/BAU.txt
+          ls -la ../ergebnis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-decoder
+          path: ergebnis/
+          retention-days: 30

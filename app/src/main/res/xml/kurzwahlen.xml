@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Direktes Teilen: die zuletzt benutzten Ablageorte (dynamische Kurzbefehle der Kategorie ABLAGE) erscheinen im Teilen-Menü -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="de.herdenzentrale.cloud.TeilenActivity">
+        <data android:mimeType="*/*" />
+        <category android:name="de.herdenzentrale.cloud.ABLAGE" />
+    </share-target>
+</shortcuts>

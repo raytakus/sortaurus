@@ -1,0 +1,80 @@
+name: Gesichtsmodelle umwandeln
+
+# Einmalig (und bei neuen Modellen): YuNet (Gesichter finden, MIT) und SFace (Gesichter vergleichen, Apache 2.0)
+# aus dem OpenCV-Modellzoo laden, nach TFLite umwandeln und die Ausgaben mit dem Original vergleichen.
+# Ergebnis als Artefakt „gesichtsmodelle“ → kommt nach app/src/main/assets/gesichter/.
+on:
+  workflow_dispatch:
+
+jobs:
+  umwandeln:
+    if: github.repository == 'raytakus/cloud-app'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Werkzeuge
+        run: |
+          pip install -q "tensorflow==2.17.0" "tf_keras==2.17.0" "onnx==1.16.1" "onnxruntime==1.18.1" "onnx2tf==1.26.3" \
+            "onnx_graphsurgeon" "sng4onnx" "sne4onnx" "simple_onnx_processing_tools" "psutil" "ml_dtypes==0.3.2" "flatbuffers>=23.5.26" "onnxsim==0.4.36"
+      - name: Modelle laden
+        run: |
+          mkdir -p onnx aus
+          curl -sL -o onnx/yunet.onnx https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+          curl -sL -o onnx/sface.onnx https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx
+          curl -sL -o aus/LICENSE-yunet https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/LICENSE
+          curl -sL -o aus/LICENSE-sface https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_recognition_sface/LICENSE
+          ls -la onnx
+          python - <<'EOF'
+          import onnx
+          for n in ("yunet", "sface"):
+              m = onnx.load(f"onnx/{n}.onnx")
+              print(n, [(i.name, [d.dim_value or d.dim_param for d in i.type.tensor_type.shape.dim]) for i in m.graph.input],
+                    [(o.name, [d.dim_value or d.dim_param for d in o.type.tensor_type.shape.dim]) for o in m.graph.output])
+          EOF
+      - name: Beispieldaten für onnx2tf (seine Download-Adresse liefert keine .npy mehr)
+        run: python -c "import numpy as np; np.save('calibration_image_sample_data_20x128x128x3_float32.npy', np.random.default_rng(0).random((20,128,128,3)).astype(np.float32))"
+      - name: YuNet umwandeln (640×640)
+        run: |
+          onnxsim onnx/yunet.onnx onnx/yunet_s.onnx --overwrite-input-shape input:1,3,640,640
+          onnx2tf -i onnx/yunet_s.onnx -o yunet_tf -osd -coion
+          ls -la yunet_tf
+      - name: SFace umwandeln (Dynamikbereich-Quantisierung)
+        run: |
+          onnx2tf -i onnx/sface.onnx -o sface_tf -osd -coion -odrqt
+          ls -la sface_tf
+      - name: Vergleichen (ONNX gegen TFLite, zufällige Eingaben)
+        run: |
+          cp yunet_tf/yunet_s_float32.tflite aus/yunet.tflite
+          cp sface_tf/sface_dynamic_range_quant.tflite aus/sface.tflite 2>/dev/null || cp sface_tf/sface_float16.tflite aus/sface.tflite
+          python - <<'EOF'
+          import numpy as np, onnxruntime as ort, tensorflow as tf
+          rng = np.random.default_rng(1)
+          for n, onnxdatei, form in (("yunet", "onnx/yunet_s.onnx", (1, 3, 640, 640)), ("sface", "onnx/sface.onnx", (1, 3, 112, 112))):
+              x = (rng.random(form) * 255).astype(np.float32)
+              s = ort.InferenceSession(onnxdatei)
+              o = s.run(None, {s.get_inputs()[0].name: x})
+              it = tf.lite.Interpreter(model_path=f"aus/{n}.tflite"); it.allocate_tensors()
+              ein = it.get_input_details(); aus = it.get_output_details()
+              print(n, "Eingang", [(d["name"], d["shape"].tolist(), str(d["dtype"])) for d in ein])
+              print(n, "Ausgänge", [(d["name"], d["shape"].tolist()) for d in aus])
+              it.set_tensor(ein[0]["index"], np.transpose(x, (0, 2, 3, 1)))
+              it.invoke()
+              t = [it.get_tensor(d["index"]) for d in aus]
+              for i, a in enumerate(o):
+                  # passendes TFLite-Ergebnis über die Form finden
+                  kand = [b for b in t if b.size == a.size]
+                  if not kand: print("  kein Gegenstück für", i, a.shape); continue
+                  diff = min(float(np.abs(a.reshape(-1) - b.reshape(-1)).max()) for b in kand)
+                  print(f"  ONNX-Ausgang {i} {s.get_outputs()[i].name} {a.shape}: größte Abweichung {diff:.4f}")
+              if n == "sface":
+                  a = o[0].reshape(-1); b = t[0].reshape(-1)
+                  print("  Kosinus ONNX/TFLite:", float(a @ b / np.linalg.norm(a) / np.linalg.norm(b)))
+          EOF
+          ls -la aus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gesichtsmodelle
+          path: aus/

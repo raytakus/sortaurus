@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Editor</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #282c34; overflow: hidden; }
+    #code, iframe { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; border: 0; display: none; }
+    iframe { background: #fff; }
+    body[data-modus="code"] #code { display: block; }
+    body[data-modus="visuell"] #visuell { display: block; }
+    body[data-modus="vorschau"] #vorschau { display: block; }
+    .cm-editor { height: 100%; }
+    /* Fingerfreundlich: größere Felder und Knöpfe in Suche/Hinweisen */
+    .cm-panel.cm-search input, .cm-panel.cm-search button { font-size: 15px; padding: 6px 8px; margin: 3px 2px; }
+    .cm-panel.cm-search label { font-size: 14px; }
+    .cm-tooltip-autocomplete ul li { padding: 6px 8px !important; font-size: 15px; }
+    .cm-lintRange-warning, .cm-lintRange-error { background-size: auto; }
+  </style>
+</head>
+<body data-modus="code">
+  <div id="code"></div>
+  <iframe id="visuell" sandbox="allow-same-origin" title="Visuell"></iframe>
+  <iframe id="vorschau" title="Vorschau"></iframe>
+  <div id="panne" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;padding:20px;color:#ffb4a8;font:14px/1.5 sans-serif;white-space:pre-wrap;overflow:auto"></div>
+  <script>
+    // Startet der Editor nicht, steht hier warum – statt einer leeren Fläche
+    (function () {
+      function zeigen(t) {
+        var p = document.getElementById("panne");
+        if (!p || window.CloudEditor) return;
+        p.style.display = "block";
+        p.textContent = "Der Editor ist nicht gestartet.\n\n" + t;
+        try { window.Android && Android.panne(t); } catch (e) {}
+      }
+      window.addEventListener("error", function (e) {
+        zeigen(e.message ? e.message + "\n(" + (e.filename || "").split("/").pop() + " Zeile " + e.lineno + ":" + e.colno + ")" : "Datei nicht geladen: " + ((e.target && e.target.src) || "?"));
+      }, true);
+      window.addEventListener("unhandledrejection", function (e) { zeigen(String(e.reason && (e.reason.stack || e.reason))); });
+      setTimeout(function () { zeigen("editor.js lief nicht bis zum Ende (Zeitüberschreitung).\nBrowser: " + navigator.userAgent); }, 4000);
+    })();
+  </script>
+  <script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="zwischen" path="ansicht/" />
+    <!-- Fotos teilen (Originale) und Kamera-Aufnahmen für Vorschaubilder -->
+    <cache-path name="teilen" path="teilen/" />
+    <cache-path name="kamera" path="kamera/" />
+    <files-path name="offline" path="offline/" />
+</paths>

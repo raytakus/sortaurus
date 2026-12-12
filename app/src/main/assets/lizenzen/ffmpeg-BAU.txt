@@ -1,0 +1,3 @@
+FFmpeg-Tondecoder (nur Ton, LGPL 2.1, ohne GPL-Teile)
+FFmpeg release/6.0 @ 573f2b8, Media3 1.11.1, NDK 26.1.10909125
+Quelle: https://github.com/FFmpeg/FFmpeg/tree/release/6.0 – Bau-Anleitung: .github/workflows/ffmpeg.yml

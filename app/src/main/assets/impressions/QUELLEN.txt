@@ -1,0 +1,13 @@
+Musik für Impressions – alle Aufnahmen gemeinfrei (CC0 bzw. Public Domain), über Wikimedia Commons.
+Gekürzt auf 150 s, Lautheit angeglichen, ein- und ausgeblendet, als Opus (38 kbit/s) gespeichert.
+
+satie.ogg       Erik Satie: Gymnopédie Nr. 1 – gespielt von Robin Alciatore (Musopen), Public Domain
+                https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg
+chopin.ogg      Frédéric Chopin: Nocturne op. posth. 72 Nr. 1 (Musopen), CC0
+                https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_Op._posth._72_no._1.ogg
+bach.ogg        J. S. Bach: Goldberg-Variationen, Aria (Musopen), CC0
+                https://commons.wikimedia.org/wiki/File:Bach,_Goldberg_Variations,_Aria_(Musopen_version).ogg
+schubert.ogg    Franz Schubert: Klaviersonate D 664, II. Andante – Paul Pitman (Musopen), Public Domain
+                https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_II._Andante_(Paul_Pitman).flac
+mozart.ogg      W. A. Mozart: Klavierkonzert Nr. 1 F-Dur, III. Rondo – European Archive (Musopen), Public Domain
+                https://commons.wikimedia.org/wiki/File:Mozart_Concerto_No.1_in_F_major_III._Rondo_(Mozart)_European_Archive.ogg

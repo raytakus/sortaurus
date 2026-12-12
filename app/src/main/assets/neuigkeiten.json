@@ -1,0 +1,113 @@
+[
+ {
+  "titel": "Runde 14",
+  "datum": "2026-12-07",
+  "punkte": [
+   "Scannen: vor dem Speichern gibst du dem Dokument gleich einen Namen",
+   "Zusammenpacken (Mehrfachauswahl): mehrere PDFs und Bilder zu einem PDF oder alles in ein ZIP – wahlweise mit Passwort (AES-256), speichern und/oder gleich senden",
+   "Dateien direkt senden (Mail, Messenger …): im Menü jeder Datei, bei Musik, Videos und Sammlungs-Einträgen – getrennt vom Freigabelink"
+  ]
+ },
+ {
+  "titel": "Runde 13",
+  "datum": "2026-12-05",
+  "punkte": [
+   "Sammlungen: Einträge samt Datei oder Ordner löschen – auf der Eintragsseite und im Bearbeiten-Formular; die Rückfrage sagt genau, was weggeht, danach geht es zurück in die Sammlung",
+   "Zurück aus einer Sammlung, die als eigener Bereich in der Leiste hängt, führt jetzt zur Übersicht aller Sammlungen",
+   "Neu anmelden bei Google Drive, Dropbox und OneDrive direkt aus der Fehlermeldung oder dem Cloud-Menü",
+   "Lange Menüs lassen sich scrollen; die WebDAV-Vorlagen stehen aufklappbar unter „Online-Speicher“",
+   "Die Karte behält Ausschnitt und Zoom zuverlässiger"
+  ]
+ },
+ {
+  "titel": "Runde 12",
+  "datum": "2026-12-04",
+  "punkte": [
+   "Neu: Netzlaufwerke (SMB) – NAS wie Synology oder QNAP, FritzBox-Speicher, Windows-Freigaben",
+   "Fertige Vorlagen für GMX, WEB.DE, MagentaCLOUD, STRATO HiDrive, Koofr, pCloud, kDrive und Hetzner Storage Box",
+   "Alle Clouds gleichberechtigt: neutrale Willkommensseite, jede Cloud lässt sich trennen, Heimnetz-Adresse für jede Cloud mit eigener Adresse (⋮ → Adressen), einheitliche Ordnerwahl für Musik und Videos",
+   "Teilen mit Sortaurus: „Wohin gehört es?“ – Zu den Fotos, Ins Kino (mit Unterordner aus dem Dateinamen), Erinnerungen, Musik (Künstler/Album), jede Sammlung",
+   "Einlesen von Fotos, Musik und Videos läuft im Hintergrund weiter und setzt nach dem Schließen dort fort, wo es war – statt großem Band nur eine kleine Zeile",
+   "Fotos von „Dieses Handy“: Miniaturen kommen sofort, Videos zeigen ein Standbild",
+   "Personensuche: Handy-Fotos jederzeit, Cloud-Fotos wahlweise über mobile Daten (mit Rückfrage)",
+   "Sammlungen: Schnellfilter „Zuletzt hinzugefügt“, „Frist bald“, „Ohne Kategorie“, „★ 4+“",
+   "Karte behält Ausschnitt und Zoom; Einstellungen und „Neu“ schließen beim Wechsel des Bereichs; „Neu“ zeigt das Ziel mit „Ändern“",
+   "Stabiler: Lesen wird bei kurzen Netzaussetzern wiederholt, gemeinsame Daten bekommen vor dem Überschreiben eine Sicherung und werden nie von einer älteren App-Fassung überschrieben, sehr große Bilder bringen die App nicht mehr zum Absturz"
+  ]
+ },
+ {
+  "titel": "Runde 11",
+  "datum": "2026-12-03",
+  "punkte": [
+   "PIN-Sperre (Konto → PIN-Sperre): für die ganze App oder nur für den Kindermodus; Fingerabdruck/Gesicht wahlweise; „PIN vergessen“ mit dem Kennwort deines Kontos",
+   "Kindermodus für Musik und Videos: nur diese zwei Bereiche, Musik aus freigegebenen Ordnern, Videos bis zur Altersfreigabe – beenden nur mit PIN; kommt nach Neustart oder 5 Minuten Pause von selbst wieder",
+   "Fotos auf „Dieses Handy“ erscheinen sofort – Sortaurus nimmt Androids eigene Vorschaubilder",
+   "Schneller: Start unterwegs (Heimnetz und Server-Adresse gleichzeitig geprüft), Kopieren/Verschieben zwischen Clouds (3 Dateien gleichzeitig), Löschen und Verschieben vieler Dateien in Seafile (eine Anfrage je Ordner), Einlesen von Fotos und Musik, Personensuche (Vorschau statt Original), kleine Vorschaubilder bei WebDAV/S3",
+   "Dateien: Antippen einer Cloud klappt sie nur auf oder zu – geöffnet wird erst ein Ordner darunter (die Cloud selbst: ⋮ → Öffnen)",
+   "Lange Listen: beim Scrollen bleibt oben eine schmale Leiste; bei Auswahl ist sie die Bearbeitungsleiste",
+   "„Neue Sammlung anlegen“ direkt in der Auswahl (Screenshot-Automatik, Rezept aus einem Link)"
+  ]
+ },
+ {
+  "titel": "Runde 10",
+  "datum": "2026-12-01",
+  "punkte": [
+   "Sortaurus heißt jetzt „app.sortaurus“ (Vorbereitung für den Play Store) – Umzug aus der alten App unter Konto → „Von der alten Sortaurus übernehmen“",
+   "Personen trennen: im Personen-Menü „Gesichter ordnen“ – fremde Gesichter markieren und einer anderen oder neuen Person geben oder ignorieren",
+   "Zusammengeführte Personen lassen sich wieder trennen; die Erkennung lernt aus Korrekturen und ist strenger bei ähnlichen Gesichtern",
+   "Fotos verschieben und kopieren (Vollbild und Mehrfachauswahl) – Alben, Favoriten, Bearbeitungen und Gesichter ziehen mit",
+   "„Aus Fotos ausblenden“: bleibt im Ordner, fehlt aber in Fotos, Erinnerungen und Impressions; zurückholen unter Fotos → Einstellungen",
+   "Musik und Videos verschieben und kopieren (Titel, Alben, Filme, Folgen, Erinnerungen)",
+   "„Im Ordner zeigen“ überall – Fotos, Musik, Videos, Sammlungen, Favoriten, Offline, Suche (lange drücken); Zurück führt in den Bereich von vorher",
+   "Google Drive: Sortaurus sieht nur noch seinen eigenen Ordner „Sortaurus“ (keine kostenpflichtige Google-Prüfung nötig)",
+   "Seafile-Anmeldung fragt die Server-Adresse ab; „Über Sortaurus“ mit Quellcode, Datenschutz und allen Lizenzen (GPLv3)",
+   "Behoben: Antippen und Wischen im Foto-Vollbild, Absturz beim Stilwechsel einer Impression, „Dieses Handy“ liest neue Dateien in Unterordnern, eine Android-Rückfrage beim Löschen vieler Handy-Fotos, „Zuletzt benutzt“ in der Ordnerauswahl, Tonspur-Namen bei AVI"
+  ]
+ },
+ {
+  "titel": "Runde 9",
+  "datum": "2026-11-30",
+  "punkte": [
+   "Neu: „Dieses Handy“ als eigene Cloud – Ordner wie Download oder DCIM freigeben, kopieren und verschieben in jede Cloud, Fotos ohne Doppelte",
+   "Impressions wie ein kleiner Film: Schnitt im Takt der Musik, wechselnde Übergänge, Collagen, Kamerafahrt auf Gesichter, Stile Lebhaft · Ruhig · Nostalgisch",
+   "Impressions zeigen Bilder sofort (erst klein, dann scharf) – kein schwarzer Bildschirm mehr; die Ragtime-Musik ist raus",
+   "Filme in .avi mit AC3- oder MP3-Ton spielen jetzt sauber; bei Fehlern gibt es eine technische Zeile und „Filmdiagnose speichern“",
+   "Zoomen: Das Bild verschwindet nicht mehr, wenn man die Finger hebt",
+   "Ordnerauswahl startet im vorgewählten Ordner, mit Pfadleiste zum Springen, „Zuletzt benutzt“ und einem Knopf, der das Ziel nennt",
+   "Teilen mit Sortaurus zeigt das Ziel mit ganzem Pfad und „Ändern“",
+   "Clouds mit großen Anbieter-Logos; Angepinnt bleibt im ganzen Bereich Dateien erreichbar",
+   "Hell/Dunkel auch auf Unterseiten (Ordner, Sammlung, Eintrag, Alben)",
+   "Sammlungen: ein Knopf fürs Vorschaubild, unten am Bild; Eingabefelder öffnen gleich die Tastatur",
+   "Fotos: neues Album „Bearbeitet“",
+   "Kurze Einführung beim ersten Start und Tipps in jedem Bereich – unter Konto erneut ansehen"
+  ]
+ },
+ {
+  "titel": "Runde 8",
+  "datum": "2026-11-30",
+  "punkte": [
+   "Alte Filme (XviD/DivX in .avi) spielen jetzt – Sortaurus dekodiert sie selbst, ohne Ruckeln und mit passendem Ton",
+   "Clouds mit Anbieter-Abzeichen (Seafile, Dropbox, OneDrive, Google Drive …) und zum Aufklappen direkt auf der Startseite",
+   "Anpinnen: Ordner, Bibliotheken und Sammlungen unten in der Leiste „Angepinnt“ – nach links wegschieben, Lasche antippen holt sie zurück",
+   "Neuer Bereich „Favoriten“ für häufig genutzte Dateien und Ordner (⋮ → „Zu den Favoriten“)",
+   "Sammlungen: Ansichten Galerie, Miniatur, Liste und Details – auch auf der Übersicht; Suche über alle Sammlungen",
+   "Sammlungen: mehrere Kategorien je Eintrag, Kategorien einklappbar, ein Dialog für Neues (auf Wunsch mit Datei), Vorschaubild groß ansehen, Bilder auch aus Sortaurus wählen",
+   "Neue Vorlage „Screenshots“ und Screenshot-Automatik: hochladen oder gleich in eine Sammlung, mit kurzer Nachfrage",
+   "Standardordner je Bereich (Konto): neue Sammlungen landen als Unterordner darin",
+   "Hell/Dunkel mit einem Tipp umschalten (neben dem Konto-Knopf)",
+   "Mehrfachauswahl in Dateien: auch Umbenennen",
+   "Google Drive zeigt das Konto (E-Mail) unter dem Namen"
+  ]
+ },
+ {
+  "titel": "Runde 7",
+  "datum": "2026-11-29",
+  "punkte": [
+   "Jede Cloud ist ein Eintrag – Seafile-Bibliotheken erscheinen wie Ordner; mehrere Seafile-Konten möglich",
+   "Keine Cloud verschwindet still: Grund, letzter Stand und „Erneut versuchen“; ein Fehler ist kein leerer Ordner mehr",
+   "Clouds umbenennen; Standard-Cloud je Cloud; Ordnerauswahl beginnt bei den Clouds",
+   "Anmeldung bei Dropbox und Microsoft holt Sortaurus von selbst zurück und ist zuverlässiger",
+   "Impressions: kleine Diashows aus Fotos und Videos mit gemeinfreier Musik – automatisch oder selbst angelegt, auch als Video"
+  ]
+ }
+]
